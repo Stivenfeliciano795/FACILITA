@@ -1,0 +1,38 @@
+flowchart TD
+  subgraph Frontend
+    Login["Login/Register (Cliente, Lojista, Entregador)"]
+    ClienteDashboard["ClienteDashboard"]
+    LojistaDashboard["LojistaDashboard"]
+    EntregadorDashboard["EntregadorDashboard"]
+    LojaDetalhe["LojaDetalhe"]
+    Home["Home (Busca, Promoções, Navegação)"]
+    Login --> ClienteDashboard
+    Login --> LojistaDashboard
+    Login --> EntregadorDashboard
+    Home --> Login
+    Home --> LojaDetalhe
+    ClienteDashboard --> LojaDetalhe
+    LojistaDashboard --> LojaDetalhe
+    EntregadorDashboard --> LojaDetalhe
+  end
+
+  subgraph Backend
+    Auth["Autenticação JWT"]
+    Users["Usuários (cliente, lojista, entregador)"]
+    Lojas["Lojas"]
+    Produtos["Produtos"]
+    Pedidos["Pedidos"]
+    Faturas["Faturas (PDF)"]
+    Auth --> Users
+    Users --> Lojas
+    Lojas --> Produtos
+    Produtos --> Pedidos
+    Pedidos --> Faturas
+  end
+
+  Frontend <--> Backend
+  ClienteDashboard -- "HTTP (token JWT)" --> Backend
+  LojistaDashboard -- "HTTP (token JWT)" --> Backend
+  EntregadorDashboard -- "HTTP (token JWT)" --> Backend
+  LojaDetalhe -- "HTTP" --> Backend
+  Home -- "HTTP" --> Backend 
